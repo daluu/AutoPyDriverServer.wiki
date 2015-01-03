@@ -78,3 +78,12 @@ Mouse operations supported via JSONWireProtocol methods and Actions API:
 * right mouse click
 * mouse click
 
+# Limitations in WebDriver API implementation
+
+**Element referencing and WebDriver overall functionality may be impacted by length of image paths that identify elements**
+
+As image recognition does not involve DOM objects, and the nature of desktop GUI application testing in terms of images recognition differs from web testing and desktop GUI testing based on object/component identification by ID, name, properties, there is no real object reference to a WebElement on locating it.
+
+So the server tracks the located element for future manipulation by encoding the image path to the element that was originally used to find it, and returning this back to the client for future requests to manipulate the same element. The encoding is done with base 64 then URL encoding the result. This result become the WebElement reference ID/value. In terms of the WebDriver JSON WireProtocol the WebElement ID is passed as a parameter within the URL resource request. Therefore it could be impacted by URL resource path length since it's not transmitted as part of a POST body instead like some other parameters, which don't have such limitations.
+
+Therefore, if you experience issues with WebElements, check that your (absolute) image paths used are not too long (e.g. greater than 256 characters, etc.)
