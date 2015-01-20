@@ -80,6 +80,8 @@ Mouse operations supported via JSONWireProtocol methods and Actions API:
 
 # Limitations in WebDriver API implementation
 
+* not yet Selenium Grid compatible/enabled for connecting to a Selenium grid hub as a node
+
 **Element referencing and WebDriver overall functionality may be impacted by length of image paths that identify elements**
 
 As image recognition does not involve DOM objects, and the nature of desktop GUI application testing in terms of images recognition differs from web testing and desktop GUI testing based on object/component identification by ID, name, properties, there is no real object reference to a WebElement on locating it.
