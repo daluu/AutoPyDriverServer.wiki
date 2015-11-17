@@ -43,8 +43,9 @@ Example: driver.findElement(By.name("calc_2_btn.png")).click();
 
 Instead of actual XPath, we use the "path" terminology of this find by method. So the value of this lookup method defines the absolute path to the PNG image that defines the element. No path checking is performed. If path is incorrect, you'll end up getting an exception.
 
-Example: driver.findElement(By.xpath("C:\\Temp\\demo1.png")).click();
-Example: driver.findElement(By.xpath("/pathTo/demo2.png")).click();
+Example: `driver.findElement(By.xpath("C:\\Temp\\demo1.png")).click();`
+
+Example: `driver.findElement(By.xpath("/pathTo/demo2.png")).click();`
 
 **Other find element strategies**
 
